@@ -1,0 +1,52 @@
+[gd_scene load_steps=5 format=3 uid="uid://8lidg4hqe43w"]
+
+[ext_resource type="PackedScene" uid="uid://cfa3xni5hj64u" path="res://player/player.tscn" id="1_rupst"]
+
+[sub_resource type="Gradient" id="Gradient_edjgo"]
+colors = PackedColorArray(0, 0, 0, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_rupst"]
+gradient = SubResource("Gradient_edjgo")
+width = 32
+height = 32
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wt17y"]
+size = Vector2(32, 32)
+
+[node name="Playground" type="Node2D"]
+position = Vector2(0, 255)
+
+[node name="floor" type="Sprite2D" parent="."]
+position = Vector2(240, -0.5483875)
+scale = Vector2(15.3125, 0.9657258)
+texture = SubResource("GradientTexture2D_rupst")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="floor"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="floor/StaticBody2D"]
+shape = SubResource("RectangleShape2D_wt17y")
+
+[node name="wall" type="Sprite2D" parent="."]
+position = Vector2(13.79999, -121.80002)
+rotation = -1.5707964
+scale = Vector2(8.585, 0.828225)
+texture = SubResource("GradientTexture2D_rupst")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="wall"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="wall/StaticBody2D"]
+shape = SubResource("RectangleShape2D_wt17y")
+
+[node name="Climb" type="Sprite2D" parent="."]
+position = Vector2(133, -54.000008)
+rotation = -2.7431757
+scale = Vector2(8.585, 0.828225)
+texture = SubResource("GradientTexture2D_rupst")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Climb"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Climb/StaticBody2D"]
+shape = SubResource("RectangleShape2D_wt17y")
+
+[node name="Player" parent="." instance=ExtResource("1_rupst")]
+position = Vector2(360, -89)
